@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>YUL's English Adventure | 태블릿 에디션</title>
+<title>YUL's English Adventure | 아바타 스튜디오 3.1</title>
 <style>
   :root{--navy:#142045;--navy2:#223663;--ink:#203056;--muted:#7e8ba7;--lime:#c5fb76;--blue:#607dff;--pink:#ff6f9d;--line:#e5eaf5;--bg:#f5f7ff;--shadow:0 18px 50px rgba(27,45,94,.09)}
   *{box-sizing:border-box}
@@ -137,17 +137,54 @@
   @media(max-width:580px){.app{padding:9px}.choices{grid-template-columns:1fr;gap:8px}.optionbtn{min-height:59px;font-size:15px;padding:10px 12px}.inputmode{flex:1}.worldgrid{grid-template-columns:repeat(2,1fr)}.questionPrompt{font-size:19px;min-height:72px}.actionrow{flex-wrap:wrap}.brandtitle{font-size:17px}}
   @media(min-width:581px) and (max-width:1000px){.choices{grid-template-columns:repeat(2,1fr)}.challenge{min-height:0}.questionPrompt{min-height:76px}}
   @media(hover:none){.optionbtn:hover{border-color:#dde5f5}.chipbtn:hover,.worlditem:hover:not(:disabled),.primarybtn:hover{transform:none}}
+
+/* Avatar Studio v3 — roomy touch-first iPad layout */
+.avatarModal{width:min(1060px,95vw);max-width:1060px;max-height:min(94dvh,950px);padding:25px}
+.avatarModal .sub{margin:6px 0 14px}
+.avatarStudio{display:grid;grid-template-columns:minmax(270px,.82fr) minmax(340px,1.18fr);gap:18px;align-items:start}
+.avatarPreviewPanel{border-radius:24px;background:linear-gradient(155deg,#d4ecff,#fff0fa 60%,#f6faff);border:2px solid #d7e9ff;padding:12px;position:sticky;top:0;box-shadow:inset 0 -6px 20px #ffffff80}
+.avatarPreviewPanel canvas{width:100%;height:auto;aspect-ratio:420/400;max-height:380px;object-fit:contain}
+.avatarPreviewTop{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:1000;color:#5574a8;padding:4px 7px}
+.avatarPreviewBottom{text-align:center;margin:1px 6px 7px;font-size:12px;color:#5d70a1;line-height:1.45}
+.avatarEditor{min-width:0;display:flex;flex-direction:column;gap:12px}
+.avatarTabs{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:4px 2px 10px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.avatarTab{flex:0 0 auto;min-height:44px;background:#f3f6fe;border:2px solid #e6eaf5;color:#65759b;border-radius:12px;padding:9px 13px;font-weight:950;font-size:12px;white-space:nowrap;scroll-snap-align:start}
+.avatarTab.selected{color:#4255ca;background:#e9edff;border-color:#7a88fa;box-shadow:0 4px 11px #aab1f630}
+.avatarOptions{max-height:506px;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 7px 0;scrollbar-width:thin}
+.avatarCategory{margin-bottom:16px}
+.avatarCategory h3{font-size:13px;margin:3px 0 8px;color:#3e517e;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.avatarCategory h3 small{font-size:11px;font-weight:700;color:#8290aa}
+.avatarChoiceGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.avatarChoice{border:2px solid #e6eaf4;background:#fff;border-radius:15px;min-width:0;min-height:76px;padding:10px 5px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;transition:border-color .12s,transform .12s;position:relative}
+.avatarChoice:active{transform:scale(.97)}
+.avatarChoice.selected{border-color:#677bfa;background:#f0f2ff;box-shadow:0 0 0 2px #6c85fe15}
+.avatarChoice.selected:after{content:'✓';position:absolute;right:5px;top:4px;border-radius:50%;background:#596ff1;color:#fff;width:20px;height:20px;font-size:12px;display:grid;place-items:center;font-weight:1000}
+.avatarEmoji{font-size:25px;line-height:1.2;display:flex;align-items:center;justify-content:center;min-height:28px}
+.avatarSwatch{display:inline-block;width:28px;height:28px;border-radius:50%;border:2px solid #ffffff;box-shadow:0 0 0 1px #aeb9d3,inset 0 0 0 1px #9994}
+.avatarLabel{font-weight:900;font-size:12px;color:#314467;text-align:center;word-break:keep-all}
+.avatarCost{font-size:10px;color:#8a91a9;font-weight:800}
+.avatarCost.locked{color:#b47b1e}
+.avatarTips{background:#f7f8ff;border-radius:12px;color:#657596;padding:10px 12px;font-size:12px;line-height:1.55}
+.avatarMsg{font-size:12px;font-weight:900;min-height:20px;color:#329d80;padding:0 4px}
+.avatarPreviewActions{display:flex;gap:9px;margin-top:9px}
+.avatarPreviewActions button{min-height:42px;flex:1;border:1px solid #becae6;border-radius:11px;background:#ffffffb8;color:#485c91;font-size:12px;font-weight:950;padding:8px}
+.avatarPreviewActions button:active{background:#e8edff}
+.shopgrid{display:none}
+@media(max-width:800px){.avatarStudio{grid-template-columns:1fr}.avatarPreviewPanel{position:static;display:grid;grid-template-columns:minmax(0,180px) 1fr;align-items:center;gap:10px}.avatarPreviewPanel canvas{max-height:210px}.avatarPreviewTop{grid-column:1/-1}.avatarPreviewBottom{text-align:left}.avatarPreviewActions{grid-column:1/-1}.avatarModal{max-height:96dvh;padding:15px}.avatarOptions{max-height:500px}.avatarChoiceGrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:540px) and (max-width:800px){.avatarPreviewPanel{grid-template-columns:minmax(0,240px) 1fr}.avatarPreviewPanel canvas{max-height:260px}}
+@media(max-width:410px){.avatarChoiceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatarPreviewPanel{grid-template-columns:minmax(0,155px) 1fr}.avatarPreviewPanel canvas{max-height:190px}.avatarTab{padding:9px 11px}.avatarChoice{min-height:66px}}
+
 </style>
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true"></div>
 <div class="app">
   <header class="topbar">
-    <div class="brand"><div class="brandmark"><span>Y!</span></div><div><div class="brandtitle">YUL's <em>ENGLISH</em> ADVENTURE</div><div class="brandsub">아빠와 영어교실 1~6강 · 태블릿 터치 + 한 단어 타자</div></div></div>
+    <div class="brand"><div class="brandmark"><span>Y!</span></div><div><div class="brandtitle">YUL's <em>ENGLISH</em> ADVENTURE</div><div class="brandsub">아빠와 영어교실 1~6강 · 터치 게임 · 캐릭터 꾸미기 3.1</div></div></div>
     <div class="topactions">
       <div class="statbar"><div class="chip" title="획득한 코인">🪙 <strong id="coinsDisplay">0</strong></div><div class="chip" title="누적 경험치">⚡ <strong id="xpDisplay">0 XP</strong></div><div class="chip" title="연속 정답">🔥 <strong id="streakDisplay">0</strong></div></div>
       <button class="chipbtn" id="helpBtn" title="플레이 방법">❔ 도움말</button>
-      <button class="chipbtn" id="shopBtn" title="코인으로 캐릭터 꾸미기">🎒 꾸미기</button>
+      <button class="chipbtn" id="shopBtn" title="코인으로 캐릭터 꾸미기">✨ 아바타 꾸미기</button>
       <button class="chipbtn" id="soundBtn" title="소리 켜고 끄기">🔊</button>
       <button class="chipbtn" id="dadBtn" title="아빠용 문제 관리">⚙️ 아빠 모드</button>
     </div>
@@ -184,8 +221,22 @@
   </main>
   <footer class="footer"><span><b>YUL's English Adventure</b> · 1강 be동사 → 2강 부정문·질문 → 3강 현재진행형 → 4강 일반동사 → 5강 Do/Does → 6강 총복습</span><span>별도 앱 설치 불필요 · 브라우저별 기록 저장</span></footer>
 </div>
-<div class="modalback" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="modal"><button class="modalClose" data-close>✕</button><h2 id="helpTitle">🎮 게임하는 방법</h2><p class="sub">알맞은 답을 터치하면 YUL 캐릭터가 발판을 건너는 영어 모험이야. iPad에서도 편하게 플레이할 수 있어!</p><div class="helpSteps"><div class="helpStep"><strong>1️⃣</strong><span>배운 강의의 <b>월드</b>를 고르고 네 개의 보기에서 맞는 답을 터치해.</span></div><div class="helpStep"><strong>2️⃣</strong><span><b>정답을 터치</b>하면 자동 채점! 정답이면 발판이 생기고 캐릭터가 점프해.</span></div><div class="helpStep"><strong>3️⃣</strong><span>원하면 <b>⌨️ 단어 타자</b> 모드로 바꿔 빈칸 문제만 한 단어를 입력할 수 있어.</span></div><div class="helpStep"><strong>4️⃣</strong><span>코인을 모아 <b>꾸미기</b>에서 색상이나 모자를 얻고, 6강 총복습 보스를 물리쳐!</span></div></div><div class="note">💡 기본은 모두 터치로 선택해. <b>단어 타자</b> 모드에서는 빈칸 문제만 한 단어를 입력하고 나머지는 객관식으로 풀 수 있어. 긴 문장 입력은 없어!</div><button class="primarybtn" style="margin-top:17px;width:100%" data-close>모험 시작! 🚀</button></div></div>
-<div class="modalback" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopTitle"><div class="modal"><button class="modalClose" data-close>✕</button><h2 id="shopTitle">🎒 YUL 캐릭터 꾸미기</h2><p class="sub">문제 정답으로 얻은 코인으로 모자와 옷을 바꿔봐. 현재 <b id="shopCoins">0 코인</b>이 있어!</p><div class="tabmenu"><button class="tab selected" data-shop-tab="hats">🧢 모자</button><button class="tab" data-shop-tab="colors">🎨 옷 색상</button></div><div class="shopgrid" id="shopGrid"></div><p class="note" style="margin-top:15px">아이템은 이 브라우저에 저장되고, 게임 화면에 바로 적용돼.</p></div></div>
+<div class="modalback" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="modal"><button class="modalClose" data-close>✕</button><h2 id="helpTitle">🎮 게임하는 방법</h2><p class="sub">알맞은 답을 터치하면 YUL 캐릭터가 발판을 건너는 영어 모험이야. iPad에서도 편하게 플레이할 수 있어!</p><div class="helpSteps"><div class="helpStep"><strong>1️⃣</strong><span>배운 강의의 <b>월드</b>를 고르고 네 개의 보기에서 맞는 답을 터치해.</span></div><div class="helpStep"><strong>2️⃣</strong><span><b>정답을 터치</b>하면 자동 채점! 정답이면 발판이 생기고 캐릭터가 점프해.</span></div><div class="helpStep"><strong>3️⃣</strong><span>원하면 <b>⌨️ 단어 타자</b> 모드로 바꿔 빈칸 문제만 한 단어를 입력할 수 있어.</span></div><div class="helpStep"><strong>4️⃣</strong><span>코인을 모아 <b>꾸미기</b>에서 캐릭터 외형과 옷을 꾸미고, 6강 총복습 보스를 물리쳐!</span></div></div><div class="note">💡 기본은 모두 터치로 선택해. <b>단어 타자</b> 모드에서는 빈칸 문제만 한 단어를 입력하고 나머지는 객관식으로 풀 수 있어. 긴 문장 입력은 없어!</div><button class="primarybtn" style="margin-top:17px;width:100%" data-close>모험 시작! 🚀</button></div></div>
+<div class="modalback" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopTitle"><div class="modal avatarModal"><button class="modalClose" data-close aria-label="꾸미기 닫기">✕</button>
+  <h2 id="shopTitle">✨ 율이의 아바타 스튜디오</h2>
+  <p class="sub">남녀 기본 스타일과 피부·헤어·표정은 <b>전부 무료!</b> 마음껏 바꾸자. 특별한 의상과 장식은 영어 미션 코인으로 구매할 수 있어. <b id="shopCoins">0 코인</b></p>
+  <div class="avatarStudio"><section class="avatarPreviewPanel" aria-label="내 캐릭터 실시간 미리보기">
+    <div class="avatarPreviewTop"><span>🌈 MY CHARACTER</span><span id="avatarStyleName">나만의 율</span></div>
+    <canvas id="avatarCanvas" width="420" height="400" role="img" aria-label="현재 선택한 헤어와 얼굴, 옷이 반영된 캐릭터 그림"></canvas>
+    <div class="avatarPreviewBottom">👆 선택하면 즉시 바뀌어!<br>게임 발판 위 캐릭터에도 적용돼.</div>
+    <div class="avatarPreviewActions"><button type="button" id="randomAvatarBtn">🎲 무료 랜덤 꾸미기</button><button type="button" id="resetAvatarBtn">↩ 기본 모습</button></div>
+  </section><section class="avatarEditor">
+    <div class="avatarTabs" id="avatarTabs" role="tablist" aria-label="꾸미기 메뉴"></div>
+    <div class="avatarOptions" id="avatarOptions" role="tabpanel" aria-label="꾸미기 선택지"></div>
+    <div class="avatarMsg" id="avatarMsg" aria-live="polite"></div>
+    <div class="avatarTips">🌟 기본 외형은 모두 무료야. <b>🪙</b> 표시된 일부 의상·장식만 코인으로 구매해. 한번 구매한 아이템은 계속 사용할 수 있어. 별도 결제는 없어!</div>
+  </section></div>
+</div></div>
 <div class="modalback" id="dadModal" role="dialog" aria-modal="true" aria-labelledby="dadTitle"><div class="modal"><button class="modalClose" data-close>✕</button><h2 id="dadTitle">⚙️ 아빠 모드</h2><p class="sub">새 수업의 문제를 직접 추가하거나, 학습 기록을 파일로 백업할 수 있어. 객관식 문제를 추가할 땐 오답 선택지도 넣어 줘.</p><div class="tabmenu"><button class="tab selected" data-dad-tab="add">📝 문제 추가</button><button class="tab" data-dad-tab="data">💾 저장 / 백업</button></div><div id="dadAddPane"><form id="dadForm"><div class="field"><label for="dadWorld">추가할 월드</label><select id="dadWorld"><option value="0">1강 · be동사</option><option value="1">2강 · 부정문·의문문</option><option value="2">3강 · 현재진행형</option><option value="3">4강 · 일반동사 현재형</option><option value="4">5강 · Do/Does</option><option value="5">6강 · 총복습 보스</option></select></div><div class="field"><label for="dadMode">문제 방식</label><select id="dadMode"><option value="translate">한국어 → 영어 문장 객관식</option><option value="blank">영어 빈칸 (터치/한 단어)</option><option value="order">단어 배열 → 영어 문장 객관식</option></select></div><div class="field"><label for="dadPrompt">문제 (예: 나는 책을 읽고 있어. / I ___ reading.)</label><textarea id="dadPrompt" required maxlength="160" placeholder="문제에 표시할 문장을 입력하세요"></textarea></div><div class="field"><label for="dadAnswer">정답 (예: I am reading a book.)</label><input id="dadAnswer" required maxlength="160" placeholder="영어 정답"></div><div class="field"><label for="dadDistractors">오답 선택지 3개 (선택 · 한 줄에 하나씩)</label><textarea id="dadDistractors" rows="3" placeholder="객관식 문제라면 오답 3개를 입력해 주세요."></textarea></div><div class="field"><label for="dadHint">힌트 / 간단한 설명</label><input id="dadHint" maxlength="160" placeholder="예: I 다음에는 am을 써요"></div><button type="submit" class="modalSubmit">+ 문제 등록하기</button><span id="dadAddStatus" style="font-size:12px;color:#2c9e81;margin-left:10px" role="status"></span></form><div class="divider"></div><b style="font-size:14px">📚 직접 추가한 문제</b><div class="dadlist" id="dadList"></div></div><div id="dadDataPane" class="hidden"><div class="note">저장 파일에는 점수·코인·문제·꾸미기 정보가 담겨 있어. iPad나 다른 브라우저로 옮길 때는 JSON 파일을 내보내고 새 기기에서 불러와 줘.</div><div class="modalRow" style="margin:16px 0"><button class="littleBtn" id="exportBtn">⬇️ 기록 및 문제 내보내기</button><button class="littleBtn" id="importBtn">⬆️ JSON 불러오기</button><input class="hidden" type="file" accept=".json,application/json" id="importFile"></div><button class="littleBtn danger" id="resetBtn">🗑️ 기록 전체 초기화</button><p class="tiny" style="margin-top:13px">* 아빠 모드는 별도의 비밀번호가 없는 로컬 편집 기능이야. 공용 컴퓨터라면 주의해 줘.</p></div></div></div>
 <script>
 (function(){'use strict';
@@ -195,14 +246,53 @@ const WORLD=[{"id":"island","name":"1강 · 시작의 섬","tag":"BE VERB ISLAND
 const BASE=[[{"mode":"blank","p":"I ___ happy.","a":"am","ko":"나는 행복해.","hint":"주어가 I일 때 쓰는 be동사는?","why":"I 뒤에는 am을 사용해. I am happy.","d":["is","are","do"]},{"mode":"blank","p":"She ___ my friend.","a":"is","ko":"그녀는 내 친구야.","hint":"She / He / It 뒤에는 같은 be동사를 사용해.","why":"She 다음에는 is를 사용해.","d":["am","are","does"]},{"mode":"blank","p":"They ___ at home.","a":"are","ko":"그들은 집에 있어.","hint":"They는 여러 사람을 가리켜.","why":"They / We / You 뒤에는 are를 사용해.","d":["is","am","do"]},{"mode":"blank","p":"We ___ a family.","a":"are","ko":"우리는 가족이야.","hint":"We는 우리라는 뜻이야.","why":"We are a family. (우리는 가족이야.)","d":["is","am","does"]},{"mode":"order","p":"are / You / kind","a":"You are kind.","ko":"너는 친절해.","hint":"주어 You가 앞, be동사 are는 그다음!","why":"You + are + 형용사(kind) 순서로 써.","d":["You is kind.","Are you kind.","You are kinds."]},{"mode":"order","p":"is / He / strong","a":"He is strong.","ko":"그는 힘이 세.","hint":"He + is + strong 순서로 생각해 봐.","why":"He와 쓰는 be동사는 is야.","d":["He are strong.","He is strongly.","Is he strong."]},{"mode":"order","p":"in the classroom / are / They","a":"They are in the classroom.","ko":"그들은 교실에 있어.","hint":"They + are + 장소 순서야.","why":"be동사 뒤에 장소 표현을 붙일 수 있어.","d":["They is in the classroom.","They are classroom in the.","Are they in the classroom?"]},{"mode":"translate","p":"나는 학생이야.","a":"I am a student.","hint":"학생 = a student. 나 = I.","why":"student는 셀 수 있는 단수 명사여서 a student라고 말해.","d":["I is a student.","I am student.","I are a student."]},{"mode":"translate","p":"그녀는 바빠.","a":"She is busy.","hint":"그녀 = She, 바쁜 = busy.","why":"be동사 뒤에 형용사 busy를 사용해.","d":["She are busy.","She am busy.","Is she busy?"]},{"mode":"translate","p":"우리는 가족이야.","a":"We are a family.","hint":"We + are + a family","why":"We 뒤에는 are!","d":["We is a family.","We am a family.","They are a family."]}],[{"mode":"blank","p":"She is ___ happy.","a":"not","ko":"그녀는 행복하지 않아.","hint":"부정문은 be동사 뒤에 이 단어를 넣어.","why":"be동사 + not = ~이 아니다 / ~하지 않다.","d":["no","do","noting"]},{"mode":"blank","p":"I am ___ tired.","a":"not","ko":"나는 피곤하지 않아.","hint":"am 뒤에 어떤 말을 붙이면 부정이 될까?","why":"I am not tired.는 I’m not tired.로 줄여 쓸 수 있어.","d":["no","is","does"]},{"mode":"blank","p":"___ you ready?","a":"Are","ko":"너 준비됐니?","hint":"의문문은 be동사가 주어 앞으로 가.","why":"You are ready. → Are you ready?","d":["Is","Do","Am"]},{"mode":"blank","p":"___ she at home?","a":"Is","ko":"그녀는 집에 있니?","hint":"She와 함께 쓰는 be동사부터!","why":"She is at home. → Is she at home?","d":["Are","Does","Do"]},{"mode":"order","p":"you / Are / hungry?","a":"Are you hungry?","ko":"너 배고프니?","hint":"be동사를 맨 앞으로 보내.","why":"Are + you + hungry? 순서야.","d":["You are hungry?","Is you hungry?","Are hungry you?"]},{"mode":"order","p":"not / He / is / busy","a":"He is not busy.","ko":"그는 바쁘지 않아.","hint":"부정은 is 뒤에 not을 붙여.","why":"He isn’t busy.도 같은 뜻이야.","d":["He not is busy.","He does not busy.","He is no busy."]},{"mode":"order","p":"she / Is / your friend?","a":"Is she your friend?","ko":"그녀는 네 친구니?","hint":"질문은 Is로 시작해.","why":"Is + she + your friend? 순서야.","d":["She is your friend?","Are she your friend?","Is your friend she?"]},{"mode":"translate","p":"나는 배고프지 않아.","a":"I am not hungry.","hint":"I am + not + hungry","why":"I’m not hungry.도 정답이야.","d":["I do not hungry.","I am no hungry.","I is not hungry."]},{"mode":"translate","p":"그들은 학생이 아니야.","a":"They are not students.","hint":"They are + not + students","why":"They aren’t students.도 정답이야.","d":["They do not students.","They is not students.","They are no students."]},{"mode":"translate","p":"너 준비됐니?","a":"Are you ready?","hint":"Are + you + ready?","why":"be동사 의문문은 be동사로 시작해.","d":["Do you ready?","You are ready?","Is you ready?"]}],[{"mode":"blank","p":"I am ___ (read) a book.","a":"reading","ko":"나는 책을 읽고 있어.","hint":"read + ing","why":"현재진행형: am/is/are + 동사-ing","d":["read","reads","readed"]},{"mode":"blank","p":"She is ___ (draw) a cat.","a":"drawing","ko":"그녀는 고양이를 그리고 있어.","hint":"draw + ing","why":"draw → drawing. be동사 is 뒤에 동사-ing가 와.","d":["draw","draws","drawed"]},{"mode":"blank","p":"They are ___ (play) soccer.","a":"playing","ko":"그들은 축구를 하고 있어.","hint":"play + ing","why":"They are playing soccer.","d":["play","plays","playes"]},{"mode":"blank","p":"He is ___ (make) breakfast.","a":"making","ko":"그는 아침 식사를 만들고 있어.","hint":"make는 마지막 e를 빼고 ing를 붙여.","why":"make → making. 마지막 e를 빼고 -ing를 붙여.","d":["make","makes","makeing"]},{"mode":"order","p":"are / We / studying / English","a":"We are studying English.","ko":"우리는 영어를 공부하고 있어.","hint":"We + are + studying + English","why":"study → studying. We are studying English.","d":["We studying English.","We are study English.","We is studying English."]},{"mode":"order","p":"cooking / is / My mom / dinner","a":"My mom is cooking dinner.","ko":"엄마는 저녁을 요리하고 있어.","hint":"My mom → is → cooking → dinner","why":"My mom은 한 사람이므로 is를 써.","d":["My mom cooking dinner.","My mom are cooking dinner.","My mom is cook dinner."]},{"mode":"order","p":"you / Are / doing / your homework?","a":"Are you doing your homework?","ko":"너 숙제하고 있니?","hint":"Are + you + doing ...?","why":"현재진행형 의문문은 be동사가 맨 앞이야.","d":["Do you doing your homework?","Are you do your homework?","You are doing your homework?"]},{"mode":"translate","p":"나는 음악을 듣고 있어.","a":"I am listening to music.","hint":"listen 뒤에는 to music. listen → listening","why":"listen to music은 음악을 듣다라는 표현이야.","d":["I am listen to music.","I listening to music.","I do listening to music."]},{"mode":"translate","p":"그녀는 지금 공부하고 있어.","a":"She is studying now.","hint":"She is + studying + now","why":"지금 하는 행동은 is studying처럼 현재진행형으로 표현해.","d":["She studies now.","She is study now.","She are studying now."]},{"mode":"translate","p":"너 지금 뭐 하고 있어?","a":"What are you doing?","hint":"What + are + you + doing?","why":"What are you doing?은 지금 무엇을 하고 있는지 묻는 말이야.","d":["What do you doing?","What are you do?","What is you doing?"]}],[{"mode":"blank","p":"I ___ Roblox after school.","a":"play","ko":"나는 방과 후 로블록스를 해.","hint":"I / You / We / They에는 동사원형!","why":"I play Roblox after school.","d":["plays","playing","is"]},{"mode":"blank","p":"Yul ___ Roblox on weekends.","a":"plays","ko":"은율이는 주말에 로블록스를 해.","hint":"Yul은 한 명이니까 play 뒤에 무엇을 붙일까?","why":"3인칭 단수 현재형은 보통 동사에 -s를 붙여: Yul plays.","d":["play","playing","playes"]},{"mode":"blank","p":"My mom ___ (cook) dinner every day.","a":"cooks","ko":"엄마는 매일 저녁 식사를 요리해.","hint":"My mom은 한 명이야. cook + s","why":"My mom cooks dinner every day.","d":["cook","cooking","cookes"]},{"mode":"blank","p":"She ___ (study) English on Mondays.","a":"studies","ko":"그녀는 월요일마다 영어를 공부해.","hint":"자음+y로 끝나는 study는 y를 i로 바꿔서 -es","why":"study → studies. 단, play → plays.","d":["study","studying","studys"]},{"mode":"order","p":"likes / My dad / coffee","a":"My dad likes coffee.","ko":"우리 아빠는 커피를 좋아해.","hint":"My dad → likes → coffee","why":"My dad는 한 사람이므로 likes를 사용해.","d":["My dad like coffee.","My dad liking coffee.","My dad is likes coffee."]},{"mode":"order","p":"play / They / soccer / after school","a":"They play soccer after school.","ko":"그들은 방과 후에 축구를 해.","hint":"They는 복수니까 play 그대로!","why":"They play soccer after school.","d":["They plays soccer after school.","They are play soccer after school.","They play soccer in after school."]},{"mode":"order","p":"watches / My sister / cartoons","a":"My sister watches cartoons.","ko":"내 여동생은 만화를 봐.","hint":"My sister → watches → cartoons","why":"watch → watches (ch로 끝나면 보통 -es).","d":["My sister watch cartoons.","My sister watching cartoons.","My sister is watches cartoons."]},{"mode":"translate","p":"나는 매일 책을 읽어.","a":"I read books every day.","hint":"I + read + books + every day","why":"평소 반복하는 습관은 일반동사 현재형을 사용해.","alts":["I read a book every day."],"d":["I am read books every day.","I reads books every day.","I reading books every day."]},{"mode":"translate","p":"은율이는 그림 그리는 것을 좋아해.","a":"Yul likes drawing.","hint":"Yul + likes + drawing","why":"좋아하는 활동은 like + -ing로 나타낼 수 있어.","alts":["Yul likes to draw."],"d":["Yul like drawing.","Yul is like drawing.","Yul likes draw."]},{"mode":"translate","p":"그는 매일 아침 학교에 걸어가.","a":"He walks to school every morning.","hint":"He + walks + to school + every morning","why":"He가 주어이면 walk에 -s를 붙여.","d":["He walk to school every morning.","He is walk to school every morning.","He walks school to every morning."]}],[{"mode":"blank","p":"___ you like cats?","a":"Do","ko":"너 고양이를 좋아하니?","hint":"You → Do","why":"일반동사 현재형 의문문: Do + 주어 + 동사원형?","d":["Does","Are","Is"]},{"mode":"blank","p":"___ she play Roblox?","a":"Does","ko":"그녀는 로블록스를 하니?","hint":"She → Does","why":"Does가 동사 변화를 맡으므로 play는 원형!","d":["Do","Is","Are"]},{"mode":"blank","p":"He ___ not like spicy food.","a":"does","ko":"그는 매운 음식을 좋아하지 않아.","hint":"He → does not","why":"He does not like spicy food. = He doesn’t like spicy food.","d":["do","is","are"]},{"mode":"blank","p":"I ___ not eat breakfast at school.","a":"do","ko":"나는 학교에서 아침을 먹지 않아.","hint":"I → do not","why":"I do not eat breakfast at school. = I don’t eat ...","d":["does","am","is"]},{"mode":"order","p":"she / Does / like / music?","a":"Does she like music?","ko":"그녀는 음악을 좋아하니?","hint":"Does 뒤에는 likes가 아닌 like!","why":"Does she like music? (O) / Does she likes music? (X)","d":["Does she likes music?","Do she like music?","Is she like music?"]},{"mode":"order","p":"don’t / I / watch / TV / every day","a":"I don’t watch TV every day.","ko":"나는 매일 TV를 보지는 않아.","hint":"I → don’t → watch","why":"I don’t watch TV every day. = I do not watch TV every day.","d":["I doesn’t watch TV every day.","I not watch TV every day.","I don’t watches TV every day."]},{"mode":"order","p":"Does / play / Yul / Roblox?","a":"Does Yul play Roblox?","ko":"은율이는 로블록스를 하니?","hint":"Does + Yul + play + Roblox?","why":"Yul은 한 사람이므로 Does를 쓰고 동사는 원형 play.","d":["Does Yul plays Roblox?","Do Yul play Roblox?","Is Yul play Roblox?"]},{"mode":"translate","p":"너는 고양이를 좋아하니?","a":"Do you like cats?","hint":"Do + you + like + cats?","why":"I/You/We/They의 일반동사 질문은 Do로 시작해.","d":["Does you like cats?","Are you like cats?","Do you likes cats?"]},{"mode":"translate","p":"그녀는 수학을 좋아하지 않아.","a":"She doesn’t like math.","hint":"She + doesn’t + like + math","why":"doesn’t 뒤에는 likes가 아니라 like!","alts":["She does not like math.","She doesn’t like maths.","She does not like maths."],"d":["She don’t like math.","She doesn’t likes math.","She isn’t like math."]},{"mode":"translate","p":"우리 아빠는 커피를 마시니?","a":"Does my dad drink coffee?","hint":"Does + my dad + drink + coffee?","why":"Does가 있으므로 drinks가 아니라 drink야.","d":["Do my dad drink coffee?","Does my dad drinks coffee?","Is my dad drink coffee?"]}],[{"mode":"blank","p":"She ___ tired today.","a":"is","ko":"그녀는 오늘 피곤해.","hint":"상태를 나타내는 tired 앞에는 be동사.","why":"She is tired today. (상태)","d":["are","does","do"]},{"mode":"blank","p":"She ___ (study) English every day.","a":"studies","ko":"그녀는 매일 영어를 공부해.","hint":"every day = 반복되는 습관","why":"She studies English every day. (일반동사 현재형)","d":["study","studying","studys"]},{"mode":"blank","p":"She is ___ (study) English now.","a":"studying","ko":"그녀는 지금 영어를 공부하고 있어.","hint":"is + 동사-ing = 지금 하는 중","why":"She is studying English now. (현재진행형)","d":["study","studies","studys"]},{"mode":"blank","p":"___ she like pizza?","a":"Does","ko":"그녀는 피자를 좋아하니?","hint":"like = 일반동사, she = 한 명","why":"Does she like pizza? (Do/Does 질문)","d":["Do","Is","Are"]},{"mode":"blank","p":"___ she sleeping?","a":"Is","ko":"그녀는 자고 있니?","hint":"sleeping = 현재진행형 -ing","why":"Is she sleeping? (be동사가 앞으로)","d":["Do","Does","Are"]},{"mode":"order","p":"am / I / not / hungry","a":"I am not hungry.","ko":"나는 배고프지 않아.","hint":"I → am → not → hungry","why":"be동사 부정문은 be동사 뒤에 not.","alts":["I’m not hungry."],"d":["I do not hungry.","I am no hungry.","I not am hungry."]},{"mode":"order","p":"doesn’t / He / play / Roblox","a":"He doesn’t play Roblox.","ko":"그는 로블록스를 하지 않아.","hint":"He → doesn’t → play","why":"doesn’t 뒤에는 동사원형 play!","alts":["He does not play Roblox."],"d":["He don’t play Roblox.","He doesn’t plays Roblox.","He isn’t play Roblox."]},{"mode":"order","p":"is / She / drawing / now","a":"She is drawing now.","ko":"그녀는 지금 그림을 그리고 있어.","hint":"She → is → drawing → now","why":"현재진행형: is drawing.","d":["She drawing now.","She is draw now.","She does drawing now."]},{"mode":"order","p":"Are / your friends / studying?","a":"Are your friends studying?","ko":"네 친구들은 공부하고 있니?","hint":"Are를 맨 앞에 써.","why":"현재진행형 의문문: Are + 주어 + -ing?","d":["Do your friends studying?","Are your friends study?","Is your friends studying?"]},{"mode":"translate","p":"나는 보통 저녁에 책을 읽어.","a":"I usually read books in the evening.","hint":"usually = 보통, read = 읽다","why":"평소 습관은 일반동사 현재형!","alts":["I usually read a book in the evening."],"d":["I am usually read books in the evening.","I usually reads books in the evening.","I usually reading books in the evening."]},{"mode":"translate","p":"나는 지금 책을 읽고 있어.","a":"I am reading a book now.","hint":"I + am + reading + a book + now","why":"지금 하는 중이므로 am reading.","alts":["I’m reading a book now."],"d":["I read a book now.","I am read a book now.","I doing reading a book now."]},{"mode":"translate","p":"그녀는 내 친구가 아니야.","a":"She is not my friend.","hint":"She + is not + my friend","why":"be동사 부정문: is not (isn’t).","alts":["She isn’t my friend."],"d":["She does not my friend.","She are not my friend.","She is no my friend."]},{"mode":"translate","p":"그는 매일 로블록스를 해.","a":"He plays Roblox every day.","hint":"He + plays + Roblox + every day","why":"He plays = 습관적인 행동.","d":["He play Roblox every day.","He is play Roblox every day.","He playing Roblox every day."]},{"mode":"translate","p":"그는 지금 로블록스를 하고 있어.","a":"He is playing Roblox now.","hint":"He + is playing + Roblox + now","why":"He is playing = 지금 하고 있는 중.","alts":["He’s playing Roblox now."],"d":["He plays Roblox now.","He is play Roblox now.","He are playing Roblox now."]},{"mode":"translate","p":"그는 로블록스를 좋아하니?","a":"Does he like Roblox?","hint":"Does + he + like + Roblox?","why":"일반동사 질문에서 Does 뒤에는 like.","d":["Do he like Roblox?","Does he likes Roblox?","Is he like Roblox?"]},{"mode":"translate","p":"은율이는 피자를 좋아하지 않아.","a":"Yul doesn’t like pizza.","hint":"Yul + doesn’t + like + pizza","why":"3인칭 단수의 부정: doesn’t + 동사원형.","alts":["Yul does not like pizza."],"d":["Yul don’t like pizza.","Yul doesn’t likes pizza.","Yul isn’t like pizza."]}]];
 const HATS=[{id:'none',icon:'🙂',name:'기본',price:0},{id:'cap',icon:'🧢',name:'탐험 모자',price:35},{id:'crown',icon:'👑',name:'빛나는 왕관',price:65},{id:'star',icon:'⭐',name:'별 머리핀',price:40}];
 const COLORS=[{id:'teal',icon:'🟦',name:'하늘색 옷',price:0},{id:'pink',icon:'🩷',name:'분홍색 옷',price:40},{id:'violet',icon:'💜',name:'보라색 옷',price:40},{id:'lime',icon:'💚',name:'연두색 옷',price:40}];
+
+// Avatar Studio v3: all face/body/hair parts are free; selected costumes & decorations use game coins.
+const AVATAR_ITEMS={
+ gender:[['girl','여자 캐릭터','👧'],['boy','남자 캐릭터','👦']],
+ skin:[['porcelain','밝은 복숭아','#FFE4C8'],['peach','복숭아','#F7CBA9'],['sand','샌드','#EAB68E'],['golden','골든','#DEA374'],['tan','태닝','#C78A5A'],['warm','웜브라운','#AA7048'],['brown','브라운','#8A5739'],['deep','딥브라운','#683E31'],['espresso','에스프레소','#472B2A']],
+ face:[['round','동글','😊'],['oval','갸름','🥰'],['square','각진','🙂'],['heart','하트형','💗']],
+ hair:[['short','단정 숏컷','👦'],['side','옆가르마','💇'],['bob','단발','👧'],['long','긴 생머리','💁'],['pony','포니테일','🎀'],['pigtail','양갈래','🌸'],['bun','높은 번','🍡'],['curly','곱슬머리','🌀'],['spiky','뾰족머리','⚡'],['braid','땋은 머리','🪢'],['wave','물결 웨이브','🌊'],['mohawk','모히칸','🎸']],
+ hairColor:[['black','블랙','#252339'],['brown','초코','#513329'],['chestnut','밤색','#80503B'],['caramel','카라멜','#B8794A'],['blonde','금발','#EAC37C'],['white','실버','#E7E7EA'],['pink','핑크','#E98AAF'],['purple','퍼플','#986FC5'],['blue','블루','#5687D7'],['mint','민트','#55BEB3'],['red','레드','#B85654'],['orange','오렌지','#DE8E4F']],
+ eyes:[['dot','동그란 눈','•ᴗ•'],['big','초롱초롱','👀'],['smile','웃는 눈','◡◡'],['cat','고양이 눈','😺'],['sleepy','나른한 눈','😌'],['wink','윙크','😉'],['sparkle','반짝이는 눈','✨'],['oval','타원 눈','◉◉']],
+ eyeColor:[['dark','검정','#282D46'],['brown','갈색','#6D4C41'],['hazel','헤이즐','#967348'],['green','초록','#4C957B'],['blue','파랑','#4C79B4'],['violet','보라','#806EB0'],['gray','회색','#78879A'],['amber','호박','#B78838']],
+ brows:[['soft','부드러운 눈썹','⌒⌒'],['straight','일자 눈썹','━━'],['arched','올라간 눈썹','︵︵'],['thick','진한 눈썹','▰▰'],['curious','궁금한 눈썹','⁀⌒']],
+ nose:[['dot','점 코','•'],['button','동그란 코','●'],['line','작은 선 코','⌄'],['up','들창코','ᴗ'],['none','코 생략','✕']],
+ mouth:[['smile','미소','ᴗ'],['grin','활짝 웃음','😁'],['cat','고양이 입','ω'],['oh','놀란 입','😮'],['neutral','무표정','━'],['toothy','치아 미소','😄'],['tongue','메롱','😋'],['shy','수줍은 미소','☺']],
+ cheek:[['none','없음','⚪'],['rosy','홍조','🌸'],['freckle','주근깨','✴️'],['both','홍조+주근깨','💖']],
+ top:[['tee','기본 티셔츠','👕'],['hoodie','후드티','🧥'],['sweater','스웨터','🧶'],['jacket','재킷','🧥'],['shirt','셔츠','👔'],['sport','운동복','⚽'],['dress','원피스','👗'],['overall','멜빵바지','🩳'],['raincoat','레인코트','🌦️',45],['uniform','교복 스타일','🎒',55],['astronaut','우주복','🚀',95],['royal','마법 왕실복','🏰',125]],
+ topColor:[['teal','민트','#4CBDBD'],['pink','핑크','#F78FB8'],['violet','보라','#9E8AF0'],['lime','연두','#A2D66D'],['blue','파랑','#6089E0'],['red','빨강','#E9717B'],['yellow','노랑','#F4CA6A'],['navy','남색','#344B86'],['white','화이트','#F3F6FC'],['black','블랙','#343C52'],['orange','주황','#F2A367'],['lilac','라일락','#C2A3D9']],
+ bottom:[['pants','긴바지','👖'],['jeans','청바지','👖'],['shorts','반바지','🩳'],['skirt','치마','👗'],['leggings','레깅스','🩰'],['cargo','카고바지','🎒'],['pattern','패턴바지','🎨']],
+ bottomColor:[['navy','네이비','#394C76'],['denim','데님','#6685B1'],['charcoal','차콜','#3E4759'],['beige','베이지','#C9B39A'],['white','화이트','#E9EEF8'],['pink','핑크','#D77D9C'],['purple','보라','#8468BB'],['green','카키','#719078'],['black','블랙','#292E3D']],
+ shoes:[['sneaker','운동화','👟'],['boots','부츠','🥾'],['mary','구두','👞'],['slipper','슬리퍼','🩴'],['runner','러닝화','🏃'],['rain','장화','🌧️'],['skate','롤러스케이트','🛼',65]],
+ shoeColor:[['white','화이트','#F4F6FE'],['black','블랙','#303749'],['pink','핑크','#E88FAB'],['blue','블루','#5785CF'],['yellow','옐로','#EDC65E'],['red','레드','#D96970'],['violet','보라','#9581C8'],['green','그린','#68A990']],
+ hat:[['none','없음','❌'],['cap','캡 모자','🧢',35],['crown','왕관','👑',65],['star','별 머리핀','⭐',40],['bow','리본','🎀'],['beanie','비니','🧶',45],['headphones','헤드폰','🎧',55],['flower','꽃 머리핀','🌼'],['witch','마법사 모자','🧙',90],['halo','천사 링','😇',95],['horns','악마 뿔','😈',85]],
+ glasses:[['none','안경 없음','⚪'],['round','동그란 안경','👓'],['square','네모 안경','🤓'],['sunglasses','선글라스','🕶️',35],['heart','하트 안경','💗',45]],
+ back:[['none','없음','⚪'],['backpack','책가방','🎒'],['cape','망토','🦸',65],['wings','요정 날개','🦋',110],['angel','천사 날개','🪽',125],['tail','고양이 꼬리','🐈',60]],
+};
+const AVATAR_TABS=[
+ {id:'basic',name:'👧 기본',parts:[['gender','캐릭터'],['skin','피부색'],['face','얼굴형']]},
+ {id:'hair',name:'💇 헤어',parts:[['hair','머리 모양'],['hairColor','머리 색깔']]},
+ {id:'face',name:'😊 얼굴',parts:[['eyes','눈 모양'],['eyeColor','눈 색깔'],['brows','눈썹'],['nose','코 모양'],['mouth','입 모양'],['cheek','볼 / 주근깨']]},
+ {id:'top',name:'👕 상의',parts:[['top','상의 종류'],['topColor','상의 색상']]},
+ {id:'bottom',name:'👖 하의',parts:[['bottom','하의 종류'],['bottomColor','하의 색상']]},
+ {id:'shoes',name:'👟 신발',parts:[['shoes','신발 종류'],['shoeColor','신발 색상']]},
+ {id:'accessory',name:'👑 장식',parts:[['hat','머리 장식'],['glasses','안경'],['back','등 장식']]},
+];
+function defaultAvatar(){return{gender:'girl',skin:'peach',face:'round',hair:'bob',hairColor:'brown',eyes:'big',eyeColor:'dark',brows:'soft',nose:'dot',mouth:'smile',cheek:'rosy',top:'hoodie',topColor:'teal',bottom:'pants',bottomColor:'navy',shoes:'sneaker',shoeColor:'white',hat:'none',glasses:'none',back:'none'}}
+function itemInfo(key,id){return(AVATAR_ITEMS[key]||[]).find(it=>it[0]===id)}
+function normalizeAvatar(value){const d=defaultAvatar();if(!value||typeof value!=='object')return d;for(const key in d)if(itemInfo(key,value[key]))d[key]=value[key];return d}
+function avatarColor(key,id){let item=itemInfo(key,id);return item?item[2]:'#888'}
+
 const KEY='yul-english-adventure-v2';
 const OLD_KEY='yul-english-adventure-v1';
 const TOTAL_WORLDS=WORLD.length;
-function blankSave(){return{v:2,active:0,steps:Array(TOTAL_WORLDS).fill(0),done:Array(TOTAL_WORLDS).fill(false),xp:0,coins:0,streak:0,best:0,solved:0,firstTry:0,graded:0,typingChars:0,typingSeconds:0,hat:'none',color:'teal',ownedHats:['none'],ownedColors:['teal'],sound:true,playMode:'touch',custom:Array.from({length:TOTAL_WORLDS},()=>[])};}
+function blankSave(){return{v:2,active:0,steps:Array(TOTAL_WORLDS).fill(0),done:Array(TOTAL_WORLDS).fill(false),xp:0,coins:0,streak:0,best:0,solved:0,firstTry:0,graded:0,typingChars:0,typingSeconds:0,hat:'none',color:'teal',ownedHats:['none'],ownedColors:['teal'],sound:true,playMode:'touch',custom:Array.from({length:TOTAL_WORLDS},()=>[]),avatar:defaultAvatar(),ownedCosmetics:[]};}
 function migrateV1(v1){const s=blankSave();if(!v1||v1.v!==1)return s;
  for(const f of ['xp','coins','streak','best','solved','firstTry','graded','typingChars','typingSeconds'])s[f]=Math.max(0,Number(v1[f])||0);
  for(const f of ['hat','color','sound'])if(v1[f]!==undefined)s[f]=v1[f];
  for(const f of ['ownedHats','ownedColors'])if(Array.isArray(v1[f]))s[f]=v1[f];
+ s.avatar.hat=s.hat;s.avatar.topColor=s.color; s.ownedCosmetics=[...s.ownedHats.filter(x=>x!=='none').map(x=>'hat:'+x),...s.ownedColors.filter(x=>x!=='teal').map(x=>'topColor:'+x)];
  for(let i=0;i<3;i++){s.steps[i]=Math.min(BASE[i].length,Math.max(0,Number((v1.steps||[])[i])||0));s.done[i]=!!(v1.done||[])[i]||s.steps[i]>=BASE[i].length;s.custom[i]=Array.isArray((v1.custom||[])[i])?v1.custom[i]:[];}
  if(Array.isArray((v1.custom||[])[3]))s.custom[5]=v1.custom[3];
  s.active=Number(v1.active)===3?5:Math.max(0,Math.min(2,Number(v1.active)||0));
@@ -217,6 +307,12 @@ function safeSave(input){const clean=blankSave();if(!input||typeof input!=='obje
  clean.ownedHats=Array.isArray(input.ownedHats)?input.ownedHats.filter(v=>HATS.some(h=>h.id===v)):['none'];
  clean.ownedColors=Array.isArray(input.ownedColors)?input.ownedColors.filter(v=>COLORS.some(h=>h.id===v)):['teal'];
  if(!clean.ownedHats.includes('none'))clean.ownedHats.unshift('none');if(!clean.ownedColors.includes('teal'))clean.ownedColors.unshift('teal');
+ clean.avatar=normalizeAvatar(input.avatar);
+ if(!input.avatar){const oldColor={teal:'teal',pink:'pink',violet:'violet',lime:'lime'};clean.avatar.topColor=oldColor[clean.color]||'teal';clean.avatar.hat=clean.hat;}
+ clean.ownedCosmetics=Array.isArray(input.ownedCosmetics)?input.ownedCosmetics.filter(x=>typeof x==='string'&&x.length<100).slice(0,200):[];
+ // Preserve purchased cosmetics from versions 1/2 without charging again.
+ for(const x of clean.ownedHats)if(x!=='none'&&!clean.ownedCosmetics.includes('hat:'+x))clean.ownedCosmetics.push('hat:'+x);
+ for(const x of clean.ownedColors)if(x!=='teal'&&!clean.ownedCosmetics.includes('topColor:'+x))clean.ownedCosmetics.push('topColor:'+x);
  clean.steps=Array.from({length:TOTAL_WORLDS},(_,i)=>Math.min(BASE[i].length+90,Math.max(0,Math.floor(Number((input.steps||[])[i])||0))));
  clean.done=Array.from({length:TOTAL_WORLDS},(_,i)=>!!(input.done||[])[i]);
  clean.custom=Array.from({length:TOTAL_WORLDS},(_,i)=>Array.isArray((input.custom||[])[i])?(input.custom[i].filter(isQuestion).slice(0,90).map(q=>({mode:q.mode,p:q.p.slice(0,160),a:q.a.slice(0,160),hint:(q.hint||'').slice(0,160),why:(q.why||'').slice(0,160),ko:(q.ko||'').slice(0,160),alts:Array.isArray(q.alts)?q.alts.filter(x=>typeof x==='string').slice(0,6):[],d:Array.isArray(q.d)?q.d.filter(x=>typeof x==='string').slice(0,3):[]}))):[]);
@@ -234,7 +330,7 @@ function isRight(text,q){const ans=[q.a,...(Array.isArray(q.alts)?q.alts:[])];re
 let currentWorld=Math.max(0,Math.min(TOTAL_WORLDS-1,Number(state.active)||0));if(!unlocked(currentWorld))currentWorld=0;
 let wrongCount=0,usedHint=false,firstInputAt=0,pending=false,shownDone=false;let showToastId=0;
 function setText(sel,v){$(sel).textContent=v}
-function modalOpen(id){$('#'+id).classList.add('open');if(id==='shopModal')renderShop();if(id==='dadModal'){renderDadList();$('#dadAddStatus').textContent='';}}
+function modalOpen(id){$('#'+id).classList.add('open');if(id==='shopModal'){renderShop();drawAvatarPreview();}if(id==='dadModal'){renderDadList();$('#dadAddStatus').textContent='';}}
 function modalClose(){ $$('.modalback').forEach(e=>e.classList.remove('open')); }
 $$('[data-close]').forEach(b=>b.addEventListener('click',modalClose));
 $$('.modalback').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)modalClose()}));
@@ -299,8 +395,34 @@ function goNext(){pending=false;wrongCount=0;usedHint=false;firstInputAt=0;rende
 $('#readBtn').onclick=()=>{try{if(!('speechSynthesis' in window))throw Error('speech unavailable');speechSynthesis.cancel();const ut=new SpeechSynthesisUtterance($('#resultEn').textContent);ut.lang='en-US';ut.rate=.84;ut.pitch=1.08;speechSynthesis.speak(ut);}catch(e){toast('🔊 이 브라우저에는 영어 읽기 기능이 없어.')}};
 $('#nextBtn').onclick=goNext;$('#doneNextBtn').onclick=()=>selectWorld(Math.min(TOTAL_WORLDS-1,currentWorld+1));$('#replayBtn').onclick=()=>{if(!confirm('이 월드 문제를 처음부터 다시 풀어볼까? (기존 코인과 경험치는 유지돼)'))return;state.steps[currentWorld]=0;selectWorld(currentWorld)};
 // 꾸미기
-let shopTab='hats';$$('[data-shop-tab]').forEach(b=>b.onclick=()=>{shopTab=b.dataset.shopTab;renderShop()});
-function renderShop(){setText('#shopCoins',state.coins+' 코인');$$('[data-shop-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.shopTab===shopTab));let arr=shopTab==='hats'?HATS:COLORS,owned=shopTab==='hats'?state.ownedHats:state.ownedColors,selected=shopTab==='hats'?state.hat:state.color;$('#shopGrid').replaceChildren();arr.forEach(item=>{let d=document.createElement('div');d.className='shopitem'+(selected===item.id?' selected':'');const isOwned=owned.includes(item.id), canBuy=state.coins>=item.price;const em=document.createElement('div');em.className='illustr';em.textContent=item.icon;const name=document.createElement('div');name.className='shopname';name.textContent=item.name;const price=document.createElement('div');price.className='shopprice';price.textContent=isOwned?'소유 중':'🪙 '+item.price+' 코인';const b=document.createElement('button');b.disabled=selected===item.id||(!isOwned&&!canBuy);b.textContent=selected===item.id?'착용 중':isOwned?'착용하기':canBuy?'구매하기':'코인 부족';b.onclick=()=>{if(!isOwned){if(state.coins<item.price)return;state.coins-=item.price;owned.push(item.id);playSound('good')}if(shopTab==='hats')state.hat=item.id;else state.color=item.id;updateStats();save();renderShop()};d.append(em,name,price,b);$('#shopGrid').append(d)})}
+
+let avatarTab='basic';
+function avatarOwned(key,item){return Number(item[3]||0)===0||state.ownedCosmetics.includes(key+':'+item[0])}
+function chooseAvatarItem(key,item){let cost=Number(item[3]||0),ref=key+':'+item[0],owned=avatarOwned(key,item);
+ if(!owned){if(state.coins<cost){setText('#avatarMsg',`코인이 ${cost-state.coins}개 더 필요해! 영어 문제를 풀어서 모아 보자.`);return}
+  if(!confirm(`${item[1]} 아이템을 ${cost} 코인으로 구매할까? (게임 속 무료 코인)`))return;
+  state.coins-=cost;state.ownedCosmetics.push(ref);playSound('good');}
+ state.avatar[key]=item[0];if(key==='gender'){state.avatar.hair=item[0]==='boy'?'side':'bob';state.avatar.face=item[0]==='boy'?'square':'round';}if(key==='hat')state.hat=item[0];if(key==='topColor')state.color=item[0];
+ save();updateStats();renderShop(true);drawAvatarPreview();setText('#avatarMsg',owned?'캐릭터를 바꿨어! ✨':'구매 완료! 이제 언제든 다시 착용할 수 있어. 🌟');
+}
+function renderShop(keepScroll=false){const previousScroll=$('#avatarOptions').scrollTop;setText('#shopCoins',state.coins+' 코인');setText('#avatarStyleName',state.avatar.gender==='girl'?'GIRL CHARACTER':'BOY CHARACTER');
+ const tabs=$('#avatarTabs');tabs.replaceChildren();AVATAR_TABS.forEach(t=>{let b=document.createElement('button');b.className='avatarTab'+(avatarTab===t.id?' selected':'');b.type='button';b.textContent=t.name;b.setAttribute('role','tab');b.setAttribute('aria-selected',avatarTab===t.id?'true':'false');b.onclick=()=>{avatarTab=t.id;renderShop()};tabs.append(b)});
+ const root=$('#avatarOptions');root.replaceChildren();const currentTab=AVATAR_TABS.find(t=>t.id===avatarTab)||AVATAR_TABS[0];
+ currentTab.parts.forEach(([key,title])=>{let section=document.createElement('section');section.className='avatarCategory';let h=document.createElement('h3');h.textContent=title;let small=document.createElement('small');small.textContent=(AVATAR_ITEMS[key]||[]).length+'가지';h.appendChild(small);
+  const grid=document.createElement('div');grid.className='avatarChoiceGrid';AVATAR_ITEMS[key].forEach(item=>{let btn=document.createElement('button');btn.type='button';btn.className='avatarChoice'+(state.avatar[key]===item[0]?' selected':'');btn.setAttribute('aria-pressed',state.avatar[key]===item[0]?'true':'false');btn.title=item[1];
+  let emblem=document.createElement('span');emblem.className='avatarEmoji';if(['skin','hairColor','eyeColor','topColor','bottomColor','shoeColor'].includes(key)){let circle=document.createElement('span');circle.className='avatarSwatch';circle.style.background=item[2];emblem.appendChild(circle)}else emblem.textContent=item[2];
+  let name=document.createElement('span');name.className='avatarLabel';name.textContent=item[1];let cost=document.createElement('span');cost.className='avatarCost'+(!avatarOwned(key,item)?' locked':'');cost.textContent=avatarOwned(key,item)?Number(item[3]||0)?'보유':'무료':`🪙 ${item[3]}`;
+  btn.append(emblem,name,cost);btn.onclick=()=>chooseAvatarItem(key,item);grid.append(btn)});section.append(h,grid);root.append(section)});if(keepScroll)root.scrollTop=previousScroll;}
+function drawAvatarPreview(){const c=$('#avatarCanvas');if(!c)return;const X=c.getContext('2d');if(!X)return;
+ X.clearRect(0,0,420,400);let grad=X.createLinearGradient(0,0,420,400);grad.addColorStop(0,'#d5efff');grad.addColorStop(.58,'#fff4fd');grad.addColorStop(1,'#e7f3ff');X.fillStyle=grad;X.fillRect(0,0,420,400);
+ X.fillStyle='#ffffffc7';for(const [x,y,r] of [[75,70,18],[343,103,13],[327,38,8],[105,209,6],[340,270,6]]){X.beginPath();X.arc(x,y,r,0,Math.PI*2);X.fill()}
+ X.fillStyle='#a5ddc4';X.beginPath();X.ellipse(210,359,127,21,0,0,Math.PI*2);X.fill();X.fillStyle='#efffff';X.beginPath();X.ellipse(210,348,116,14,0,0,Math.PI*2);X.fill();
+ drawAvatar(X,210,267,2.35,state.avatar);X.fillStyle='#536da4';X.font='bold 12px system-ui';X.textAlign='center';X.fillText('YUL · CREATE YOUR STYLE',210,385)
+}
+$('#randomAvatarBtn').onclick=()=>{const a={...state.avatar};for(const [key] of AVATAR_TABS.find(t=>t.id==='basic').parts.concat(AVATAR_TABS.find(t=>t.id==='hair').parts,AVATAR_TABS.find(t=>t.id==='face').parts,AVATAR_TABS.find(t=>t.id==='top').parts,AVATAR_TABS.find(t=>t.id==='bottom').parts,AVATAR_TABS.find(t=>t.id==='shoes').parts,AVATAR_TABS.find(t=>t.id==='accessory').parts)){
+ let free=AVATAR_ITEMS[key].filter(it=>avatarOwned(key,it));a[key]=free[Math.floor(Math.random()*free.length)][0]}
+ state.avatar=a;state.hat=a.hat;state.color=a.topColor;save();renderShop();drawAvatarPreview();setText('#avatarMsg','랜덤 스타일 완성! 마음에 들면 그대로 모험하자.');};
+$('#resetAvatarBtn').onclick=()=>{if(!confirm('꾸미기만 기본 모습으로 바꿀까? 코인과 구매한 아이템은 그대로 유지돼.'))return;state.avatar=defaultAvatar();state.hat='none';state.color='teal';save();renderShop();drawAvatarPreview();setText('#avatarMsg','기본 모습으로 돌아왔어.');};
 // 아빠 모드: 문제 추가, 로컬 백업/복원
 $$('[data-dad-tab]').forEach(b=>b.onclick=()=>{$$('[data-dad-tab]').forEach(x=>x.classList.toggle('selected',x===b));let tab=b.dataset.dadTab;$('#dadAddPane').classList.toggle('hidden',tab!=='add');$('#dadDataPane').classList.toggle('hidden',tab!=='data')});
 $('#dadForm').onsubmit=e=>{e.preventDefault();let wi=Number($('#dadWorld').value),q={mode:$('#dadMode').value,p:$('#dadPrompt').value.trim(),a:$('#dadAnswer').value.trim(),d:$('#dadDistractors').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3),hint:$('#dadHint').value.trim(),why:$('#dadHint').value.trim()||'새로 추가한 문제야. 정답을 소리 내어 읽어 보자.',customId:Date.now()+Math.floor(Math.random()*100000)};if(!q.p||!q.a)return;if(q.mode!=='blank'&&q.d.length!==3){$('#dadAddStatus').textContent='객관식은 오답 선택지 3개를 입력해 줘.';return;}if(wi<0||wi>=TOTAL_WORLDS)return;state.custom[wi].push(q);save();renderDadList();render();$('#dadPrompt').value='';$('#dadAnswer').value='';$('#dadHint').value='';$('#dadDistractors').value='';$('#dadAddStatus').textContent='추가 완료! 월드 마지막에 등장해.';};
@@ -335,13 +457,131 @@ function drawBridgePlatform(n,t){let total=progressData(currentWorld).length;let
  const xx=xpos(total), yy=ypos(total)-67; ctx.save();ctx.translate(xx,yy);if(currentWorld===TOTAL_WORLDS-1){drawBossMonster(18,-18,t,Math.max(0,1-count/total))}else {ellipse(0,0,36,52,'#ffffff99');ellipse(0,0,29,45,'#8367eb');ellipse(0,0,23,39,'#b4fffa');for(let i=0;i<8;i++){let a=i*Math.PI/4+t*.5;sparkle(Math.sin(a)*30,Math.cos(a)*43,3,'#fffabc')}rounded(-39,44,78,10,6,'#e7f6ff');}ctx.restore();
  return{xpos,ypos};}
 function drawBossMonster(x,y,t,hp){ctx.save();ctx.translate(x,y+Math.sin(t*3)*5);ctx.shadowColor='#fe8cca';ctx.shadowBlur=25;ellipse(0,5,35,40,'#ee66b4');rounded(-29,-17,58,55,15,'#9b53ba');ellipse(-15,-1,7,10,'#fff');ellipse(15,-1,7,10,'#fff');ellipse(-13,1,4,6,'#262046');ellipse(13,1,4,6,'#262046');rounded(-10,20,20,5,2,'#321544');polystroke([[-26,-28],[-36,-55],[-9,-34]],'#ff8c99');polystroke([[26,-28],[36,-55],[9,-34]],'#ff8c99');ctx.shadowBlur=0;rounded(-37,-62,74,10,5,'#1a2245');rounded(-35,-60,70*hp,6,4,'#f681ad');ctx.restore()}
-function drawHero(x,y,t,jumping=false){ctx.save();ctx.translate(x,y);const bob=jumping?-Math.abs(Math.sin(Math.min(1,(performance.now()-moveStart)/1000)*Math.PI))*40:Math.sin(t*3.5)*2;ctx.translate(0,bob);ellipse(0,33,19,5,'#25334d30');const body=({teal:'#49bbcc',pink:'#ff88b1',violet:'#a78ff9',lime:'#a4da65'})[state.color]||'#49bbcc';
- // legs
- rounded(-17,20,13,18,4,'#344a81');rounded(4,20,13,18,4,'#344a81');rounded(-19,32,16,6,3,'#fff');rounded(3,32,16,6,3,'#fff');
- // arms and body
- rounded(-29,-11,15,29,4,'#f2bc91');rounded(14,-11,15,29,4,'#f2bc91');rounded(-19,-13,38,38,8,body);rounded(-11,-8,22,12,4,'#ffffff50');rounded(-16,-44,32,14,5,'#4b3434');rounded(-22,-47,44,40,8,'#f4c89d');rounded(-23,-43,46,13,7,'#553e38');rounded(-22,-48,12,27,5,'#553e38');ellipse(-8,-24,2.5,3.5,'#253555');ellipse(10,-24,2.5,3.5,'#253555');line(-4,-13,6,-13,'#c7757e',2);ellipse(14,-15,5,3,'#f19c9f66');
- if(state.hat==='cap'){rounded(-23,-49,45,10,5,'#4b6dca');rounded(3,-43,31,7,3,'#3d54a3')}else if(state.hat==='crown'){polystroke([[-22,-45],[-21,-65],[-7,-53],[0,-70],[9,-52],[22,-66],[21,-44]],'#f8cd4f','#fff3b3',2);ellipse(0,-50,4,4,'#fc6f9f')}else if(state.hat==='star'){sparkle(19,-52,13,'#ffe17b');sparkle(19,-52,5,'#fff')}
- ctx.restore()}
+
+// Unified character illustration used in both the game canvas and the studio preview.
+// Pure canvas drawing: no external images, CDN or font assets required.
+function drawAvatar(C,x,y,scale,a,opts={}){
+ a=normalizeAvatar(a);C.save();C.translate(x,y);C.scale(scale,scale);
+ const skin=avatarColor('skin',a.skin),hair=avatarColor('hairColor',a.hairColor),top=avatarColor('topColor',a.topColor),bottom=avatarColor('bottomColor',a.bottomColor),shoe=avatarColor('shoeColor',a.shoeColor),eyes=avatarColor('eyeColor',a.eyeColor);
+ function ellipse(cx,cy,rx,ry,fill,stroke,lw=1){C.beginPath();C.ellipse(cx,cy,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);if(fill){C.fillStyle=fill;C.fill()}if(stroke){C.lineWidth=lw;C.strokeStyle=stroke;C.stroke()}}
+ function rect(x,y,w,h,r,fill,stroke,lw=1){C.beginPath();if(C.roundRect){C.roundRect(x,y,w,h,r)}else{r=Math.max(0,Math.min(r,w/2,h/2));C.moveTo(x+r,y);C.lineTo(x+w-r,y);C.quadraticCurveTo(x+w,y,x+w,y+r);C.lineTo(x+w,y+h-r);C.quadraticCurveTo(x+w,y+h,x+w-r,y+h);C.lineTo(x+r,y+h);C.quadraticCurveTo(x,y+h,x,y+h-r);C.lineTo(x,y+r);C.quadraticCurveTo(x,y,x+r,y)}if(fill){C.fillStyle=fill;C.fill()}if(stroke){C.lineWidth=lw;C.strokeStyle=stroke;C.stroke()}}
+ function poly(points,fill,stroke,lw=1){C.beginPath();C.moveTo(...points[0]);for(const p of points.slice(1))C.lineTo(...p);C.closePath();if(fill){C.fillStyle=fill;C.fill()}if(stroke){C.lineWidth=lw;C.strokeStyle=stroke;C.stroke()}}
+ function path(strokes,color,lw=2){C.beginPath();C.moveTo(...strokes[0]);for(const p of strokes.slice(1))C.lineTo(...p);C.strokeStyle=color;C.lineWidth=lw;C.lineCap='round';C.lineJoin='round';C.stroke()}
+ function bezier(start,c1,c2,to,fill,stroke,lw=1){C.beginPath();C.moveTo(...start);C.bezierCurveTo(...c1,...c2,...to);C.closePath();if(fill){C.fillStyle=fill;C.fill()}if(stroke){C.strokeStyle=stroke;C.lineWidth=lw;C.stroke()}}
+ function star(cx,cy,r,color){let pts=[];for(let i=0;i<10;i++){let ang=-Math.PI/2+i*Math.PI/5,rad=i%2?r*.44:r;pts.push([cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad])}poly(pts,color,'#ffffffa0',.5)}
+ // Rear hair: ponytails, long locks, buns, waves and braids.
+ if(['long','wave','braid','bob','pigtail','pony','bun'].includes(a.hair)){
+   if(['long','wave','braid'].includes(a.hair)){bezier([-23,-63],[-33,-40],[-34,8],[-26,4],hair);bezier([23,-63],[33,-43],[33,8],[26,4],hair)}
+   if(a.hair==='bob'){ellipse(-20,-30,15,29,hair);ellipse(20,-30,15,29,hair)}
+   if(a.hair==='wave'){for(let i=0;i<3;i++){ellipse(-30+i*3,-14+i*11,11,13,hair);ellipse(30-i*3,-14+i*11,11,13,hair)}}
+   if(a.hair==='braid'){for(let j=0;j<4;j++){ellipse(-25,-31+j*10,7,8,hair);ellipse(25,-31+j*10,7,8,hair)}}
+   if(a.hair==='pigtail'){ellipse(-36,-47,15,22,hair);ellipse(36,-47,15,22,hair);rect(-31,-56,6,6,3,'#f9a9c4');rect(25,-56,6,6,3,'#f9a9c4')}
+   if(a.hair==='pony'){ellipse(29,-57,15,23,hair);ellipse(34,-37,12,17,hair);rect(23,-64,7,9,3,'#ffc6d5')}
+   if(a.hair==='bun')ellipse(0,-88,19,16,hair)
+ }
+ // Back decoration.
+ if(a.back==='wings'||a.back==='angel'){
+   let c=a.back==='angel'?'#eff6ff':'#b9e0f5';ellipse(-26,-6,19,30,c,'#e1d4ff',2);ellipse(26,-6,19,30,c,'#e1d4ff',2);ellipse(-29,11,13,19,c);ellipse(29,11,13,19,c);
+ }else if(a.back==='cape'){poly([[-24,-17],[24,-17],[34,32],[0,41],[-34,32]],'#8b78db','#504c96',2)}else if(a.back==='tail'){
+   path([[15,25],[37,22],[39,5],[48,2]],hair,9);ellipse(47,2,6,6,hair)
+ }else if(a.back==='backpack'){rect(12,-15,24,34,8,'#e6a062','#bf7747',2);rect(17,-11,15,9,3,'#ffcf83')}
+ // Legs and bottoms.
+ const isSkirt=a.bottom==='skirt'||a.top==='dress';
+ if(isSkirt){poly([[-19,7],[19,7],[27,29],[-26,29]],a.top==='dress'?top:bottom,'#29324a44',1);rect(-13,22,10,18,3,skin);rect(4,22,10,18,3,skin)}
+ else {rect(-17,12,14,28,4,bottom);rect(3,12,14,28,4,bottom);if(a.bottom==='jeans'){path([[-12,16],[-12,36]],'#bed0f477',2);path([[9,16],[9,36]],'#bed0f477',2)}
+ else if(a.bottom==='cargo'){rect(-19,22,10,10,3,'#ffffff50');rect(10,22,10,10,3,'#ffffff50')}
+ else if(a.bottom==='pattern'){ellipse(-11,24,3,3,'#eec86a');ellipse(10,31,3,3,'#eec86a')}
+ else if(a.bottom==='shorts'){rect(-17,25,14,15,3,skin);rect(3,25,14,15,3,skin)} }
+ // Shoes.
+ const shH=a.shoes==='boots'||a.shoes==='rain'?15:9;
+ rect(-21,36-shH/2,20,shH,4,shoe,'#37435b',1);rect(1,36-shH/2,20,shH,4,shoe,'#37435b',1);
+ if(['sneaker','runner','skate'].includes(a.shoes)){rect(-22,40,23,4,2,'#ffffff');rect(0,40,23,4,2,'#ffffff');path([[-16,36],[-8,36]],'#ffffff',1.5);path([[7,36],[15,36]],'#ffffff',1.5)}
+ if(a.shoes==='skate'){for(const sx of [-15,-6,7,16])ellipse(sx,45,3,3,'#ffb468')}
+ // Arms and torso.
+ rect(-30,-11,14,28,6,skin);rect(16,-11,14,28,6,skin);
+ rect(-22,-17,44,40,9,top,'#252f4d55',1.2);
+ rect(-27,-15,10,23,5,top);rect(17,-15,10,23,5,top);
+ if(a.top==='hoodie'){ellipse(0,-14,14,9,'#ffffff35');path([[-8,-11],[-8,1]],'#fff9',1.6);path([[8,-11],[8,1]],'#fff9',1.6);rect(-11,7,22,8,4,'#ffffff40')}
+ if(a.top==='tee')path([[-13,-8],[13,-8]],'#ffffff75',1.5);
+ if(a.top==='jacket'){path([[0,-16],[0,22]],'#ffffffba',3);ellipse(4,4,2,2,'#ffdd88');ellipse(4,13,2,2,'#ffdd88')}
+ if(a.top==='sweater'){for(let i=-12;i<=12;i+=7)path([[i,-11],[i,16]],'#ffffff30',2)}
+ if(a.top==='shirt'||a.top==='uniform'){poly([[-8,-18],[0,-7],[-1,-16]],'#fff');poly([[8,-18],[0,-7],[1,-16]],'#fff');path([[0,-8],[0,16]],'#fff',1.6);if(a.top==='uniform'){poly([[-3,-7],[3,-7],[1,7]],'#e94f6a')}}
+ if(a.top==='sport'){rect(-20,-2,40,5,3,'#ffffff95');star(0,6,7,'#ffdf76')}
+ if(a.top==='dress'){poly([[-22,10],[22,10],[29,31],[-29,31]],top,'#0002',1)}
+ if(a.top==='overall'){rect(-13,-1,26,20,4,bottom);rect(-14,-14,7,23,3,bottom);rect(7,-14,7,23,3,bottom);ellipse(-11,-7,2,2,'#fff');ellipse(11,-7,2,2,'#fff')}
+ if(a.top==='raincoat'){path([[0,-17],[0,22]],'#fff9',2);for(let j=0;j<3;j++)ellipse(4,-6+j*10,2,2,'#ffffff')}
+ if(a.top==='royal'){poly([[-20,-16],[-13,-24],[0,-15],[14,-24],[20,-16]],'#fff0a6');star(0,1,8,'#ffe39f');rect(-20,18,40,5,2,'#f7d681')}
+ if(a.top==='astronaut'){ellipse(0,4,16,15,'#fbfbff','#a9bbd0',2);rect(-8,-3,16,12,2,'#8fd8f4')}
+ // Neck and ears.
+ rect(-8,-30,16,13,5,skin);ellipse(-25,-47,6,9,skin);ellipse(25,-47,6,9,skin);
+ // Face outline.
+ if(a.face==='square')rect(-24,-72,48,46,13,skin,'#a16b553b',.8);
+ else if(a.face==='oval')ellipse(0,-51,23,28,skin,'#a16b553b',.8);
+ else if(a.face==='heart'){
+  C.beginPath();C.moveTo(0,-76);C.bezierCurveTo(-32,-80,-31,-50,-16,-36);C.quadraticCurveTo(0,-18,16,-36);C.bezierCurveTo(31,-51,32,-80,0,-76);C.fillStyle=skin;C.fill();
+ }else ellipse(0,-51,25,25,skin,'#a16b553b',.8);
+ // Hair cap & fringe shapes.
+ const baldCut=a.hair==='mohawk';if(baldCut){ellipse(0,-76,10,23,hair);ellipse(-1,-91,7,13,hair)}
+ else {ellipse(0,-71,26,14,hair);if(a.hair==='spiky'){for(const xx of [-22,-9,6,19])poly([[xx-8,-74],[xx,-96-((xx+22)%3)*3],[xx+11,-74]],hair)}
+ else if(a.hair==='curly'){for(let i=0;i<8;i++){let xx=-22+i*6;ellipse(xx,-75+Math.sin(i*2)*4,9,9,hair)}}
+ else if(a.hair==='side'){bezier([-26,-71],[-10,-74],[16,-90],[24,-68],hair);path([[6,-79],[-12,-64]],'#ffffff22',2)}
+ else if(a.hair==='short'){poly([[-26,-73],[-14,-85],[1,-80],[21,-84],[25,-70],[12,-62],[-3,-65],[-17,-60]],hair)}
+ else if(a.hair==='bun'){ellipse(0,-78,27,13,hair)}
+ else if(a.hair==='pigtail'){rect(-25,-72,51,11,5,hair)}
+ else {bezier([-26,-69],[-6,-88],[10,-77],[26,-70],hair);bezier([8,-72],[22,-59],[10,-60],[-3,-67],hair)} }
+ if(['bob','long','braid','wave','pony'].includes(a.hair)){bezier([-23,-67],[-29,-51],[-26,-41],[-22,-33],hair);if(a.hair!=='pony')bezier([23,-67],[29,-51],[26,-41],[22,-33],hair)}
+ // Brows.
+ if(a.brows==='straight'){path([[-16,-55],[-7,-55]],hair,2.6);path([[7,-55],[16,-55]],hair,2.6)}
+ else if(a.brows==='thick'){rect(-16,-57,10,3.5,2,hair);rect(6,-57,10,3.5,2,hair)}
+ else if(a.brows==='arched'){path([[-16,-56],[-12,-60],[-7,-57]],hair,2);path([[7,-57],[12,-60],[16,-56]],hair,2)}
+ else if(a.brows==='curious'){path([[-16,-56],[-10,-59],[-7,-57]],hair,2);path([[7,-58],[15,-56]],hair,2)}
+ else {path([[-16,-57],[-10,-58],[-7,-56]],hair,2);path([[7,-56],[10,-58],[16,-57]],hair,2)}
+ // Eyes.
+ for(const xx of [-11,11]){
+  if(a.eyes==='smile'){C.beginPath();C.arc(xx,-48,4.5,Math.PI*.08,Math.PI*.92);C.strokeStyle=eyes;C.lineWidth=2.5;C.stroke()}
+  else if(a.eyes==='sleepy'){path([[xx-5,-48],[xx+5,-49]],eyes,2.5)}
+  else if(a.eyes==='cat'){ellipse(xx,-47,4,2.5,'#ffffff');ellipse(xx+1,-47,2,3,eyes);path([[xx-5,-47],[xx-7,-51]],eyes,1.3)}
+  else if(a.eyes==='wink'&&xx===11){path([[6,-48],[16,-48]],eyes,2.8)}
+  else {let rw=a.eyes==='big'||a.eyes==='sparkle'?5:3.4,rh=a.eyes==='big'||a.eyes==='sparkle'?6:4;ellipse(xx,-47,rw,rh,'#ffffff');ellipse(xx,-47,rw*.66,rh*.68,eyes);if(a.eyes==='sparkle'||a.eyes==='big')ellipse(xx-1.3,-49,1.5,1.8,'#ffffff')}
+ }
+ // Nose.
+ if(a.nose==='dot')ellipse(0,-40,1.35,1.4,'#aa7c71');
+ else if(a.nose==='button')ellipse(0,-40,2.4,1.7,'#ae756c');
+ else if(a.nose==='line')path([[-1,-43],[1,-40],[-1,-39]],'#ad7973',1.3);
+ else if(a.nose==='up')path([[-3,-40],[0,-38],[3,-40]],'#ad7973',1.3);
+ // Mouth.
+ if(a.mouth==='smile') {C.beginPath();C.arc(0,-36,5,.1,Math.PI-.1);C.strokeStyle='#ac576d';C.lineWidth=2;C.stroke()}
+ else if(a.mouth==='grin'||a.mouth==='toothy'){ellipse(0,-35,7,4,'#a95772');rect(-5,-38,10,a.mouth==='toothy'?3:2,1,'#ffffff')}
+ else if(a.mouth==='cat'){path([[-7,-36],[-3,-33],[0,-36],[3,-33],[7,-36]],'#a95772',1.8)}
+ else if(a.mouth==='oh'){ellipse(0,-35,3.5,4,'#a95772')}
+ else if(a.mouth==='neutral'){path([[-4,-35],[4,-35]],'#9a5967',1.7)}
+ else if(a.mouth==='tongue'){ellipse(0,-35,6,4,'#ad5772');ellipse(0,-32,3,1.8,'#ffb0b7')}
+ else if(a.mouth==='shy'){path([[-3,-35],[3,-35]],'#b35e71',1.7)}
+ // Face marks.
+ if(['rosy','both'].includes(a.cheek)){ellipse(-18,-39,6,3,'#f98da259');ellipse(18,-39,6,3,'#f98da259')}
+ if(['freckle','both'].includes(a.cheek))for(const xx of [-20,-16,-12,12,16,20])ellipse(xx,-39+(xx%3),.75,.75,'#af744e');
+ // Glasses above eyes.
+ if(a.glasses!=='none'){
+ if(a.glasses==='sunglasses'){rect(-20,-53,17,13,4,'#38405cee');rect(3,-53,17,13,4,'#38405cee')}
+ else if(a.glasses==='heart'){star(-12,-47,8,'#e26eab');star(12,-47,8,'#e26eab')}
+ else {const w=a.glasses==='round'?16:17;ellipse(-11,-47,w/2,8,null,'#4b566e',2);ellipse(11,-47,w/2,8,null,'#4b566e',2)}
+ path([[-2,-47],[2,-47]],'#52637c',1.6);path([[-21,-47],[-27,-49]],'#52637c',1.3);path([[21,-47],[27,-49]],'#52637c',1.3);
+ }
+ // Head accessories drawn last.
+ if(a.hat==='cap'){rect(-27,-77,54,11,5,'#5277cc');rect(7,-68,30,8,4,'#405cb4')}
+ else if(a.hat==='crown'){poly([[-20,-80],[-20,-98],[-10,-90],[0,-104],[10,-90],[20,-98],[20,-80]],'#ffd35b','#b98630',2);ellipse(0,-94,3,4,'#ed6a97')}
+ else if(a.hat==='star'){star(23,-71,11,'#ffd95c')}
+ else if(a.hat==='bow'){ellipse(24,-76,11,7,'#f689bb');ellipse(43,-76,11,7,'#f689bb');ellipse(33,-76,4,5,'#fff0f8')}
+ else if(a.hat==='flower'){ellipse(22,-73,5,5,'#ffc963');for(let i=0;i<5;i++){let ag=i*6.283/5;ellipse(22+Math.cos(ag)*7,-73+Math.sin(ag)*7,5,5,'#ffffff')}}
+ else if(a.hat==='beanie'){ellipse(0,-77,27,14,'#8d76c6');rect(-26,-80,52,8,3,'#6e5eac')}
+ else if(a.hat==='headphones'){C.beginPath();C.arc(0,-63,29,Math.PI*1.02,Math.PI*1.98);C.strokeStyle='#516a9d';C.lineWidth=7;C.stroke();rect(-31,-57,9,20,4,'#4055a0');rect(22,-57,9,20,4,'#4055a0')}
+ else if(a.hat==='witch'){poly([[-29,-76],[0,-114],[29,-76]],'#52417d');rect(-35,-78,70,7,3,'#514076');rect(-16,-84,32,5,2,'#f6c366')}
+ else if(a.hat==='halo'){ellipse(0,-110,25,6,null,'#ffdd69',5)}
+ else if(a.hat==='horns'){poly([[-22,-74],[-25,-99],[-8,-78]],'#e9738b');poly([[22,-74],[25,-99],[8,-78]],'#e9738b')}
+ C.restore();
+}
+function drawHero(x,y,t,jumping=false){const bob=jumping?-Math.abs(Math.sin(Math.min(1,(performance.now()-moveStart)/1000)*Math.PI))*40:Math.sin(t*3.5)*2;
+ ctx.save();ctx.translate(0,bob);ellipse(x,y+38,21,5,'#25334d30');drawAvatar(ctx,x,y,1.0,state.avatar);ctx.restore()}
 let lastMoment=0;
 function sceneLoop(ms){if(!ctx)return;let t=ms/1000,world=WORLD[currentWorld];ctx.clearRect(0,0,W,H);drawBack(world,t);
  const total=progressData(currentWorld).length,step=state.steps[currentWorld];let progress=total?step/total:0;if(ms-moveStart<850&&moveTargetProgress>moveStartProgress){let fraction=Math.min(1,Math.max(0,(ms-moveStart)/850));const ease=fraction*fraction*(3-2*fraction);progress=moveStartProgress+(moveTargetProgress-moveStartProgress)*ease}else{progress=total?step/total:0}
